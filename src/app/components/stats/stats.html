@@ -1,0 +1,25 @@
+<section class="stats" aria-label="Resumo das tarefas">
+  <div class="card">
+    <span class="valor">{{ service.total() }}</span>
+    <span class="rotulo">Total</span>
+  </div>
+  <div class="card concluida">
+    <span class="valor">{{ service.concluidas() }}</span>
+    <span class="rotulo">Concluídas</span>
+  </div>
+  <div class="card pendente">
+    <span class="valor">{{ service.pendentes() }}</span>
+    <span class="rotulo">Pendentes</span>
+  </div>
+  <div class="card atrasada">
+    <span class="valor">{{ service.atrasadas() }}</span>
+    <span class="rotulo">Atrasadas</span>
+  </div>
+  <div class="card progresso">
+    <span class="valor">{{ service.progresso() }}%</span>
+    <span class="rotulo">Progresso</span>
+    <div class="barra" role="progressbar" [attr.aria-valuenow]="service.progresso()" aria-valuemin="0" aria-valuemax="100">
+      <div class="preenchimento" [style.width.%]="service.progresso()"></div>
+    </div>
+  </div>
+</section>

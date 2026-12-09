@@ -1,0 +1,79 @@
+<section class="filtros" aria-label="Filtros">
+  <input
+    type="search"
+    class="busca"
+    placeholder="Buscar tarefa..."
+    aria-label="Buscar tarefa"
+    [ngModel]="busca()"
+    (ngModelChange)="busca.set($event)"
+  />
+
+  <div class="grupo-botoes" role="group" aria-label="Filtrar por status">
+    <button type="button" [class.ativo]="filtroStatus() === 'todas'" (click)="filtroStatus.set('todas')">Todas</button>
+    <button type="button" [class.ativo]="filtroStatus() === 'pendentes'" (click)="filtroStatus.set('pendentes')">Pendentes</button>
+    <button type="button" [class.ativo]="filtroStatus() === 'concluidas'" (click)="filtroStatus.set('concluidas')">Concluídas</button>
+    <button type="button" [class.ativo]="filtroStatus() === 'atrasadas'" (click)="filtroStatus.set('atrasadas')">Atrasadas</button>
+  </div>
+
+  <div class="grupo-selects">
+    <select [ngModel]="filtroPrioridade()" (ngModelChange)="filtroPrioridade.set($event)" aria-label="Filtrar por prioridade">
+      <option value="todas">Prioridade: todas</option>
+      @for (p of prioridades; track p.valor) {
+        <option [value]="p.valor">{{ p.rotulo }}</option>
+      }
+    </select>
+    <select [ngModel]="filtroCategoria()" (ngModelChange)="filtroCategoria.set($event)" aria-label="Filtrar por categoria">
+      <option value="todas">Categoria: todas</option>
+      @for (c of categorias; track c.valor) {
+        <option [value]="c.valor">{{ c.rotulo }}</option>
+      }
+    </select>
+    <button type="button" class="limpar" (click)="limparFiltros()">Limpar filtros</button>
+  </div>
+</section>
+
+@if (tarefasFiltradas().length === 0) {
+  <p class="vazio">
+    @if (service.total() === 0) {
+      Nenhuma tarefa ainda. Adicione a primeira no formulário acima.
+    } @else {
+      Nenhuma tarefa encontrada com esses filtros.
+    }
+  </p>
+} @else {
+  <ul class="lista">
+    @for (tarefa of tarefasFiltradas(); track tarefa.id) {
+      <li class="item" [class.concluida]="tarefa.concluida" [class.atrasada]="estaAtrasada(tarefa)">
+        <label class="check">
+          <input
+            type="checkbox"
+            [checked]="tarefa.concluida"
+            (change)="service.alternarConcluida(tarefa.id)"
+            [attr.aria-label]="'Marcar como concluída: ' + tarefa.titulo"
+          />
+          <span class="titulo">{{ tarefa.titulo }}</span>
+        </label>
+
+        @if (tarefa.descricao) {
+          <p class="descricao">{{ tarefa.descricao }}</p>
+        }
+
+        <div class="meta">
+          <span class="etiqueta prioridade-{{ tarefa.prioridade }}">{{ rotuloPrioridade(tarefa.prioridade) }}</span>
+          <span class="etiqueta">{{ rotuloCategoria(tarefa.categoria) }}</span>
+          @if (tarefa.dataLimite) {
+            <span class="prazo" [class.atrasado]="estaAtrasada(tarefa)">
+              Prazo: {{ tarefa.dataLimite | date: 'dd/MM/yyyy' : 'UTC' }}
+              @if (estaAtrasada(tarefa)) { · atrasada }
+            </span>
+          }
+        </div>
+
+        <div class="acoes">
+          <button type="button" (click)="editar.emit(tarefa)">Editar</button>
+          <button type="button" class="excluir" (click)="service.remover(tarefa.id)">Excluir</button>
+        </div>
+      </li>
+    }
+  </ul>
+}

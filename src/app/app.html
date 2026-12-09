@@ -1,0 +1,27 @@
+<header class="topo">
+  <div class="container">
+    <h1>Gerenciador de Tarefas</h1>
+    <p>Organize suas tarefas por prioridade, categoria e prazo.</p>
+  </div>
+</header>
+
+<main class="container">
+  <app-stats />
+
+  <app-task-form
+    [tarefa]="tarefaEmEdicao()"
+    (salvar)="aoSalvar($event)"
+    (cancelar)="tarefaEmEdicao.set(null)"
+  />
+
+  <app-task-list (editar)="aoEditar($event)" />
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <p>
+      Projeto de portfólio de Adejan Cardoso — estudante de Desenvolvimento de Sistemas
+      (Senac), desenvolvedor front-end desde 2022, aprendendo Angular.
+    </p>
+  </div>
+</footer>

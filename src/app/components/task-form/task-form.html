@@ -1,0 +1,50 @@
+<form [formGroup]="form" (ngSubmit)="enviar()" class="form">
+  <h2>{{ tarefa() ? 'Editar tarefa' : 'Nova tarefa' }}</h2>
+
+  <label class="campo campo-titulo">
+    <span>Título *</span>
+    <input type="text" formControlName="titulo" placeholder="Ex.: Estudar componentes do Angular" maxlength="120" />
+    @if (form.controls.titulo.touched && form.controls.titulo.invalid) {
+      <small class="erro">Informe um título com pelo menos 3 caracteres.</small>
+    }
+  </label>
+
+  <label class="campo">
+    <span>Descrição</span>
+    <textarea formControlName="descricao" rows="2" placeholder="Detalhes da tarefa (opcional)" maxlength="500"></textarea>
+  </label>
+
+  <div class="linha">
+    <label class="campo">
+      <span>Prioridade</span>
+      <select formControlName="prioridade">
+        @for (p of prioridades; track p.valor) {
+          <option [value]="p.valor">{{ p.rotulo }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="campo">
+      <span>Categoria</span>
+      <select formControlName="categoria">
+        @for (c of categorias; track c.valor) {
+          <option [value]="c.valor">{{ c.rotulo }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="campo">
+      <span>Data limite</span>
+      <input type="date" formControlName="dataLimite" />
+    </label>
+  </div>
+
+  <div class="acoes">
+    <button type="submit" class="btn primario" [disabled]="form.invalid">
+      {{ tarefa() ? 'Salvar alterações' : 'Adicionar tarefa' }}
+    </button>
+    @if (tarefa()) {
+      <button type="button" class="btn" (click)="cancelar.emit()">Cancelar</button>
+    }
+  </div>
+</form>
